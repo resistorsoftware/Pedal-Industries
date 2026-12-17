@@ -1,4 +1,4 @@
-{% comment %}EasyLockdownSnippetRevision:20261215001052-fe5e39448015{% endcomment %}
+{% comment %}EasyLockdownSnippetRevision:20261217172935-8fa5939d5418{% endcomment %}
 {% unless request.design_mode %}
 {% if elhDefines %}  {% assign elhDefines = elhDefines | split: '--elhResultItem--' %}  {% if elhDefines[0] == '1' %}{% assign easylockdownON = true %}{% endif %}  {% if elhDefines[1] == '1' %}{% assign easylockdownHiddenPurchase = true %}{% endif %}  {% assign easylockdownRedirectURL = elhDefines[2] %}  {% assign easylockdownPage404Title = elhDefines[3] %}  {% assign easylockdownPage404Message = elhDefines[4] %}  {% assign easylockdownPasswordNote = elhDefines[5] %}  {% assign easylockdownPasswordPlaceholder = elhDefines[6] %}  {% assign easylockdownPriceSelectors = elhDefines[7] %}  {% if elhDefines[8] == '1' %}{% assign easylockdownHidePrice = true %}{% endif %}  {% assign easylockdownHidePriceLinkText = elhDefines[9] %}  {% assign easylockdownHidePriceLinkUrl = elhDefines[10] %}{% endif %}{% capture easylockdownPage404Content %}<div class="easylockdown404-content-container"><div class="easylockdown404-content-wrapper"><div class="easylockdown404-title-holder"><span class="easylockdown-title-404">{{ easylockdownPage404Title }}</span></div><div class="easylockdown404-content-holder rte"><div class="easylockdown-message-404">{{ easylockdownPage404Message }}</div></div></div></div>{% endcapture %}
 
@@ -19,7 +19,8 @@
   <div id='easylockdown404' style='display:none;'>{{ easylockdownPage404Content }}</div>
   {% render 'easylockdown_password_form', easylockdownPasswordNote: easylockdownPasswordNote, easylockdownPasswordPlaceholder: easylockdownPasswordPlaceholder %}
 
-  <script type="text/javascript" id='easylockdown-helper'>
+  {% comment %}No id: our scripts remove #easylockdown-helper, which shifts the live script list a theme's lazy loader walks, so it skips a script (EL-1025).{% endcomment %}
+  <script type="text/javascript" data-easylockdown-helper>
     var easylockdownLoaded = false;
     var easylockdownHelperToggle = function() {
       easylockdownLoaded = true;
